@@ -15,6 +15,7 @@
   --white:#FFFFFF; --amber:#E0881A; --honeydew:#E4F0DD;
   --forest:#1A3D14; --coffee:#1F100A;
   --glare:20;
+  --pack-glare:-430;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -246,19 +247,19 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
 .pack-doodles.shine{opacity:.60}
 .pack-band{position:absolute;top:-45%;bottom:-45%;left:8%;width:34%;
   background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35) 30%,rgba(255,255,255,1) 52%,rgba(255,255,255,.4) 66%,rgba(255,255,255,0));
-  transform:translateX(calc((var(--glare) - 20) * 7px)) rotate(16deg);will-change:transform}
+  transform:translateX(calc(var(--pack-glare) * 1px)) rotate(16deg);will-change:transform}
 .pack-band.core{width:13%;left:22%;
   background:linear-gradient(90deg,rgba(255,224,150,0),rgba(255,255,255,1) 55%,rgba(255,214,120,0))}
 .pack-band.soft{width:58%;left:-8%;opacity:.7;filter:blur(16px);
   background:linear-gradient(90deg,rgba(255,214,120,0),rgba(255,236,180,.9) 50%,rgba(224,136,26,0));
-  transform:translateX(calc((var(--glare) - 20) * 4px)) rotate(16deg)}
+  transform:translateX(calc(var(--pack-glare) * .55px)) rotate(16deg)}
 .pack-band.needle{width:5%;left:46%;opacity:1;
   background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,1) 46%,rgba(255,214,120,.95) 56%,rgba(255,255,255,0));
-  transform:translateX(calc((var(--glare) - 20) * 9px)) rotate(16deg)}
-.pack-facets{inset:-20% -40%;transform:translateX(calc((var(--glare) - 20) * 3px))}
-.pack .pt{transform:translate(-50%,-50%) translateX(calc((var(--glare) - 20) * 2.5px))}
-.pack .pt.drift-b{transform:translate(-50%,-50%) translateX(calc((var(--glare) - 20) * 4px))}
-.pack .pt.drift-c{transform:translate(-50%,-50%) translateX(calc((var(--glare) - 20) * -1.5px))}
+  transform:translateX(calc(var(--pack-glare) * 1.3px)) rotate(16deg)}
+.pack-facets{inset:-20% -40%;transform:translateX(calc(var(--pack-glare) * .45px))}
+.pack .pt{transform:translate(-50%,-50%) translateX(calc(var(--pack-glare) * .35px))}
+.pack .pt.drift-b{transform:translate(-50%,-50%) translateX(calc(var(--pack-glare) * .55px))}
+.pack .pt.drift-c{transform:translate(-50%,-50%) translateX(calc(var(--pack-glare) * -.25px))}
 .pack .pt.soft{filter:blur(12px)}
 .pack .pt.mid{filter:blur(5px)}
 .pack-fin{position:absolute;top:0;bottom:0;width:26px;z-index:2;
@@ -847,17 +848,37 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
 (function(){
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var packGrid = document.querySelector(".pack-grid");
   var ticking = false;
   function update(){
     ticking = false;
-    if(reduce) return;
+    if(reduce){ root.style.setProperty("--pack-glare", "0"); return; }
     var y = window.scrollY || window.pageYOffset || 0;
     var glare = -38 + ((y * 0.085 + 58) % 176);
     root.style.setProperty("--glare", glare.toFixed(2));
+    /* Packaging glare is driven by the packs' own travel through the
+       viewport, not total page scroll: the packs sit near the bottom of
+       the Products tab, so page-scroll glare had almost no scroll left
+       once they were on screen and often sat parked off the pack.
+       Three back-and-forth sweeps across the packs while they cross the
+       viewport moves the band about 3.5x faster than before. */
+    if(packGrid){
+      var rect = packGrid.getBoundingClientRect();
+      if(rect.height > 0){
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var progress = (vh - rect.top) / (vh + rect.height);
+        progress = Math.max(0, Math.min(1, progress));
+        var phase = (progress * 3) % 2;
+        var sweep = phase < 1 ? phase : 2 - phase;
+        root.style.setProperty("--pack-glare", (-430 + sweep * 860).toFixed(1));
+      }
+    }
   }
-  window.addEventListener("scroll", function(){
+  function queue(){
     if(!ticking){ ticking = true; window.requestAnimationFrame(update); }
-  }, {passive:true});
+  }
+  window.addEventListener("scroll", queue, {passive:true});
+  window.addEventListener("resize", queue);
   update();
 })();
 </script>
