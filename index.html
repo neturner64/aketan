@@ -116,6 +116,21 @@ section{padding:56px 0 72px}
 .sec-head{max-width:760px;margin-bottom:32px}
 .sec-head h2{font-size:clamp(36px,5.5vw,60px);margin:10px 0 14px}
 .sec-head p{font-size:17px;margin:0;color:var(--forest)}
+/* solid Honeydew box under text that sits directly on the doodle background */
+.text-box{background:#E4F0DD;border-radius:18px;padding:26px 28px}
+.text-box>:first-child{margin-top:0}
+.text-box>:last-child{margin-bottom:0}
+.hero-copy{padding:30px 32px}
+.split-copy{padding:28px 30px}
+p.text-box{padding:18px 22px}
+.warn .text-box{margin-bottom:22px}
+.pack-in{align-items:center}
+.pack-label{background:#E4F0DD;border-radius:16px;padding:24px 30px;max-width:100%}
+@media(max-width:760px){
+  .text-box{padding:20px}
+  .hero-copy,.split-copy{padding:22px 20px}
+  .pack-label{padding:18px 16px}
+}
 
 /* home */
 .hero{padding:52px 0 64px}
@@ -367,7 +382,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
   <header class="hero">
     <div class="wrap">
       <div class="hero-grid">
-        <div>
+        <div class="text-box hero-copy">
           <p class="eyebrow">Bozeman, Montana. Eco friendly protein.</p>
           <h1>Protein that<br>uses <span class="pop">less.</span></h1>
           <p class="lede">Crickets turn a little feed and water into a lot of protein. Aketan plans to farm them in Bozeman, starting with <b>cricket flour</b>, then <b>bars, pasta, brownies, and cookies</b>, then an <b>odorless 98% protein isolate</b>.</p>
@@ -396,7 +411,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
 
   <section style="padding-top:8px">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head text-box">
         <p class="eyebrow">Why crickets</p>
         <h2>Protein, plus <span class="pop green">fiber</span></h2>
         <p>Most animal protein comes with no fiber at all. Crickets are different.</p>
@@ -429,7 +444,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
 <div class="panel-tab" id="panel-eco" role="tabpanel" aria-labelledby="tab-eco">
   <section>
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head text-box">
         <p class="eyebrow">Efficient and eco friendly</p>
         <h2>Less in. More <span class="pop">protein</span> out.</h2>
         <p>Crickets are cold blooded, so they do not burn feed just to stay warm. That helps with feed, water, land, and emissions. The exact footprint still depends on feed and heating energy, so Aketan has to design for both.</p>
@@ -486,7 +501,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
         </div>
       </div>
 
-      <p style="font-size:14px;color:var(--forest);font-weight:600;max-width:62em;margin:24px 0 0">Honest limit: insect farming is not impact free. A mealworm life cycle study found lower emissions and much lower land use than conventional animal protein, while energy use was similar. Feed choice and heating energy matter, especially in Montana.</p>
+      <p class="text-box" style="font-size:14px;color:var(--forest);font-weight:600;max-width:62em;margin:24px 0 0">Honest limit: insect farming is not impact free. A mealworm life cycle study found lower emissions and much lower land use than conventional animal protein, while energy use was similar. Feed choice and heating energy matter, especially in Montana.</p>
     </div>
   </section>
 </div>
@@ -495,7 +510,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
 <div class="panel-tab" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
   <section>
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head text-box">
         <p class="eyebrow">The Aketan plan</p>
         <h2>Three phases. Each one <span class="pop green">pays</span> for the next.</h2>
         <p>The isolate is the destination. Cricket flour is how Aketan gets there.</p>
@@ -526,7 +541,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
       </div>
 
       <div class="split">
-        <div>
+        <div class="text-box split-copy">
           <p class="eyebrow">Why flour comes first</p>
           <p class="bigline">Sell the flour.<br>Build the foods.<br><span class="pop">Then refine it.</span></p>
           <p style="font-size:17px;max-width:33em">Cricket flour uses the whole harvest, shell and chitin fiber included, and fits foods people already know. It can bring in revenue before Aketan takes on the cost of isolate production.</p>
@@ -556,7 +571,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
 <div class="panel-tab" id="panel-products" role="tabpanel" aria-labelledby="tab-products">
   <section>
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head text-box">
         <p class="eyebrow">Phase 2 foods, Phase 3 isolate</p>
         <h2>Food you already <span class="pop green">eat</span></h2>
         <p>Phase 2 puts cricket flour into familiar foods. Phase 3 adds isolate protein powder and isolate protein bars. The flour products stay in the lineup.</p>
@@ -605,7 +620,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
       </div>
 
       <div class="packaging">
-        <div class="sec-head">
+        <div class="sec-head text-box">
           <p class="eyebrow">The packaging</p>
           <h2>Matte pack. <span class="pop green">Glossy</span> doodles.</h2>
           <p>The same idea as this page, on the wrapper. A matte light green pack with darker green doodles printed glossy, so the doodles catch the light when you turn the bar in your hand. Scroll and watch the glare move across them.</p>
@@ -628,10 +643,12 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
             <div class="pack-fin left" aria-hidden="true"></div>
             <div class="pack-fin right" aria-hidden="true"></div>
             <div class="pack-in">
-              <div class="pack-logo">Aketan</div>
-              <div class="pack-rule"></div>
-              <div class="pack-name">Cricket Flour Bar</div>
-              <div class="pack-sub">Protein plus fiber. Bozeman, Montana.</div>
+              <div class="pack-label">
+                <div class="pack-logo">Aketan</div>
+                <div class="pack-rule"></div>
+                <div class="pack-name">Cricket Flour Bar</div>
+                <div class="pack-sub">Protein plus fiber. Bozeman, Montana.</div>
+              </div>
             </div>
           </div>
           <div class="pack small" role="img" aria-label="Aketan cricket flour pouch concept in the same matte light green with glossy darker green doodles.">
@@ -648,10 +665,12 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
               <span class="pt sharp" style="--x:88%;--y:52%;--s:18px"></span>
             </div>
             <div class="pack-in">
-              <div class="pack-logo">Aketan</div>
-              <div class="pack-rule"></div>
-              <div class="pack-name">Cricket Flour</div>
-              <div class="pack-sub">Phase 1. Farm raised in Bozeman.</div>
+              <div class="pack-label">
+                <div class="pack-logo">Aketan</div>
+                <div class="pack-rule"></div>
+                <div class="pack-name">Cricket Flour</div>
+                <div class="pack-sub">Phase 1. Farm raised in Bozeman.</div>
+              </div>
             </div>
           </div>
         </div>
@@ -670,8 +689,10 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
   <section>
     <div class="wrap">
       <div class="warn">
-        <p class="eyebrow">Allergen friendly means honest labels</p>
-        <h2>Shellfish allergy? Read this <span class="pop">first.</span></h2>
+        <div class="text-box">
+          <p class="eyebrow">Allergen friendly means honest labels</p>
+          <h2>Shellfish allergy? Read this <span class="pop">first.</span></h2>
+        </div>
         <div class="warn-grid">
           <div>
             <p><b>Cricket protein is not for everyone.</b> Crickets are arthropods, related to crustaceans such as shrimp, crab, and lobster. They share proteins such as tropomyosin, which can trigger allergic reactions in some people.</p>
@@ -701,7 +722,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
   <section class="sources">
     <div class="wrap">
       <div class="src-card">
-      <div class="sec-head">
+      <div class="sec-head text-box">
         <p class="eyebrow">Works cited</p>
         <h2>Sources and photo credits</h2>
       </div>
