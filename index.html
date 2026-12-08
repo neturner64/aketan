@@ -5,25 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="description" content="Aketan is a plan to farm crickets in Bozeman, Montana. Eco friendly protein first: cricket flour, then bars, pasta, brownies, and cookies, then a 98 percent odorless protein isolate.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Aketan">
-<meta property="og:url" content="https://neturner64.github.io/aketan/">
-<meta property="og:title" content="Aketan. Eco Friendly Cricket Protein from Bozeman">
-<meta property="og:description" content="Cricket flour, then bars, pasta, brownies, and cookies, then a 98 percent odorless protein isolate. Eco friendly protein, farmed in Bozeman.">
-<meta property="og:image" content="https://neturner64.github.io/aketan/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AKETAN, Eco Friendly Cricket Protein from Bozeman">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aketan. Eco Friendly Cricket Protein from Bozeman">
-<meta name="twitter:description" content="Cricket flour, then bars, pasta, brownies, and cookies, then a 98 percent odorless protein isolate. Eco friendly protein, farmed in Bozeman.">
-<meta name="twitter:image" content="https://neturner64.github.io/aketan/og-image.png">
-<meta name="theme-color" content="#1A3D14">
-<link rel="icon" type="image/svg+xml" href="/aketan/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/aketan/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/aketan/favicon-16x16.png">
-<link rel="icon" type="image/x-icon" href="/aketan/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="/aketan/apple-touch-icon.png">
+<link rel="icon" href="data:,">
 <title>Aketan. Eco Friendly Cricket Protein from Bozeman</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -324,6 +306,22 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
 .boz-card p{font-size:15px;margin:12px 0 0;color:var(--honeydew)}
 @media(max-width:700px){.boz img{height:300px}.boz-card{position:static;border-radius:0;max-width:none}}
 
+/* fund me */
+.tier .phase{font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--forest)}
+.tier .n{margin-top:8px}
+.tier.hot{background:var(--forest);color:var(--white)}
+.tier.hot p,.tier.hot .phase{color:var(--honeydew)}
+.tier.hot .n{color:var(--amber)}
+.fund-cta{margin-top:16px;background:var(--forest);color:var(--white);border-radius:18px;padding:36px;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.fund-cta h3{font-size:clamp(30px,4.5vw,46px)}
+.fund-cta p{color:var(--honeydew);font-size:16px;margin:14px 0 0;max-width:34em}
+.fund-cta .contact{background:var(--honeydew);color:var(--coffee);border-radius:16px;padding:26px}
+.fund-cta .contact h4{margin:0 0 10px;font-size:20px;text-transform:uppercase;letter-spacing:-.01em}
+.fund-cta .contact p{color:var(--forest);font-size:15px;margin:0 0 18px}
+.fund-cta .email{font-weight:800;overflow-wrap:anywhere}
+@media(max-width:860px){.fund-cta{grid-template-columns:1fr;padding:28px 22px}}
+
 /* sources */
 .sources{color:var(--coffee)}
 .src-card{background:rgba(255,255,255,.94);border:2px solid var(--forest);border-radius:18px;padding:34px}
@@ -392,6 +390,7 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
       <button class="tab" role="tab" id="tab-products" aria-controls="panel-products" aria-selected="false" tabindex="-1" data-tab="products">Products</button>
       <button class="tab" role="tab" id="tab-safety" aria-controls="panel-safety" aria-selected="false" tabindex="-1" data-tab="safety">Allergens</button>
       <button class="tab" role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-tab="sources">Sources</button>
+      <button class="tab" role="tab" id="tab-fund" aria-controls="panel-fund" aria-selected="false" tabindex="-1" data-tab="fund">Fund Me</button>
     </div>
   </div>
 </nav>
@@ -779,6 +778,101 @@ input[type=range]{width:100%;accent-color:var(--amber);height:40px}
         <span>Cricket farming in Bozeman, Montana. By Noah Turner.</span>
         <span>Flour first. Food next. Isolate last.</span>
       </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FUND ME -->
+<div class="panel-tab" id="panel-fund" role="tabpanel" aria-labelledby="tab-fund">
+  <section>
+    <div class="wrap">
+      <div class="sec-head text-box">
+        <p class="eyebrow">Fund Me</p>
+        <h2>Help a student build <span class="pop">Aketan</span></h2>
+        <p>I am Noah Turner, a 19 year old student founder in Bozeman, Montana. Aketan is my plan for a cricket protein business built here in Bozeman. It is not a store yet and nothing is for sale. Support from nice people helps turn the plan into a real farm, starting small and in the right order.</p>
+      </div>
+
+      <div class="steps" aria-label="What funding builds, phase by phase">
+        <article class="step">
+          <div class="phase">Phase 1 first</div>
+          <div class="no">01</div>
+          <h3>The cricket farm and flour</h3>
+          <p>Funding first builds the cricket farm: bins, trays, feed, heat, and climate control. Then it pays for drying, milling, and packaging so the harvest becomes cricket flour.</p>
+          <p class="money">Flour first, because flour can earn the first revenue.</p>
+        </article>
+        <article class="step">
+          <div class="phase">Phase 2 next</div>
+          <div class="no">02</div>
+          <h3>Foods people already eat</h3>
+          <p>Next, support helps turn Aketan flour into bars, pasta, brownies, and cookies. That means trial batches, ingredients, wrappers, packaging, and food safety testing.</p>
+          <p class="money">Food sales then help pay for the harder step.</p>
+        </article>
+        <article class="step">
+          <div class="phase">Phase 3 last</div>
+          <div class="no">03</div>
+          <h3>Odorless 98% isolate</h3>
+          <p>Last comes production of an odorless 98 percent protein isolate for protein powder and protein bars, while the flour products stay in the lineup.</p>
+          <p class="money">The isolate is the destination, not the starting point.</p>
+        </article>
+      </div>
+
+      <div class="sec-head text-box" style="margin-top:44px">
+        <p class="eyebrow">Example funding tiers</p>
+        <h2>Every amount buys something <span class="pop green">real</span></h2>
+        <p>These are example levels to show the scale. Small gifts buy the everyday supplies a cricket farm runs on. Bigger gifts move Aketan toward milling, packaging, and testing.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card tier">
+          <div class="phase">Farm supplies</div>
+          <div class="n">$10</div>
+          <h3>Trays and cartons</h3>
+          <p>Helps buy egg cartons and trays, the stacked homes crickets live, hide, and grow in.</p>
+        </article>
+        <article class="card tier">
+          <div class="phase">Farm supplies</div>
+          <div class="n">$25</div>
+          <h3>Feed and heat</h3>
+          <p>Helps cover cricket feed, water, and the heat and light a growing batch needs.</p>
+        </article>
+        <article class="card tier">
+          <div class="phase">Phase 1 setup</div>
+          <div class="n">$50</div>
+          <h3>Bins and shelving</h3>
+          <p>Goes toward farm bins, shelving, and simple climate sensors for the first cricket farm setup.</p>
+        </article>
+        <article class="card tier">
+          <div class="phase">Phase 1 flour</div>
+          <div class="n">$100</div>
+          <h3>Toward a flour mill</h3>
+          <p>Helps pay for a mill, drying, and sifting equipment so harvested crickets become cricket flour.</p>
+        </article>
+        <article class="card tier hot">
+          <div class="phase">Phases 1 and 2</div>
+          <div class="n">$250</div>
+          <h3>Packaging and testing</h3>
+          <p>Goes toward flour packaging, trial bar production, wrappers, and lab testing for safety and nutrition.</p>
+        </article>
+        <article class="card tier">
+          <div class="phase">Any amount</div>
+          <div class="n">Other</div>
+          <h3>Help in other ways</h3>
+          <p>Advice, introductions, equipment, or a kind word all help a student founder. Email Noah and say hello.</p>
+        </article>
+      </div>
+
+      <div class="fund-cta">
+        <div>
+          <p class="eyebrow" style="color:var(--amber)">Donation link coming soon</p>
+          <h3>No payment link yet</h3>
+          <p>There is no donation page and no payment button here yet, so please do not send money to any link claiming to be Aketan. For now, supporters can contact Noah directly to help fund it. Support is a gift toward building Aketan, not a pre-order, because there is no store yet.</p>
+        </div>
+        <div class="contact">
+          <h4>Get in touch</h4>
+          <p>Email Noah at <span class="email">neturner64@gmail.com</span> if you want to support Aketan or ask a question first.</p>
+          <a class="btn amber" href="mailto:neturner64@gmail.com?subject=Supporting%20Aketan">Email Noah</a>
+        </div>
       </div>
     </div>
   </section>
